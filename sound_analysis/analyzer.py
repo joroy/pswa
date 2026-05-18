@@ -17,14 +17,14 @@ def get_wave_info(file_path):
         wav_obj = wave.open(file_path, "rb")
 
         info = {
-            'sample_rate': wav_obj.getframerate(),
-            'total_samples': wav_obj.getnframes(),
-            'channels': wav_obj.getnchannels(),
-            'sample_width': wav_obj.getsampwidth(),
+            "sample_rate": wav_obj.getframerate(),
+            "total_samples": wav_obj.getnframes(),
+            "channels": wav_obj.getnchannels(),
+            "sample_width": wav_obj.getsampwidth(),
         }
 
-        info['duration'] = info['total_samples'] / info['sample_rate']
-        info['channel_type'] = "Mono" if info['channels'] == 1 else "Stereo"
+        info["duration"] = info["total_samples"] / info["sample_rate"]
+        info["channel_type"] = "Mono" if info["channels"] == 1 else "Stereo"
 
         wav_obj.close()
         return info
@@ -56,10 +56,10 @@ def load_wave_data(file_path):
         wav_obj.close()
 
         return {
-            'waveform': waveform,
-            'sample_rate': sample_rate,
-            'duration': total_samples / sample_rate,
-            'channels': channels
+            "waveform": waveform,
+            "sample_rate": sample_rate,
+            "duration": total_samples / sample_rate,
+            "channels": channels,
         }
 
     except Exception as e:
@@ -79,12 +79,12 @@ def analyze_audio_levels(waveform):
     db_range = detect_db_range(waveform)
 
     return {
-        'max_amplitude': max_amplitude,
-        'min_amplitude': min_amplitude,
-        'mean_amplitude': mean_amplitude,
-        'avg_db': avg_db,
-        'rms_db': rms_db,
-        'db_range': db_range
+        "max_amplitude": max_amplitude,
+        "min_amplitude": min_amplitude,
+        "mean_amplitude": mean_amplitude,
+        "avg_db": avg_db,
+        "rms_db": rms_db,
+        "db_range": db_range,
     }
 
 
@@ -96,9 +96,9 @@ def perform_complete_analysis(file_path, show_plots=True, save_figures=False):
 
         # Load waveform data
         wave_data = load_wave_data(file_path)
-        waveform = wave_data['waveform']
-        sample_rate = wave_data['sample_rate']
-        duration = wave_data['duration']
+        waveform = wave_data["waveform"]
+        sample_rate = wave_data["sample_rate"]
+        duration = wave_data["duration"]
 
         # Analyze audio levels
         audio_levels = analyze_audio_levels(waveform)
@@ -112,15 +112,13 @@ def perform_complete_analysis(file_path, show_plots=True, save_figures=False):
         print(f"📁 File: {filename}")
         print(f"📊 Sample Rate: {file_info['sample_rate']:,} Hz")
         print(f"⏱️  Duration: {duration:.2f} seconds")
-        print(
-            f"🎧 Channels: {file_info['channels']} ({file_info['channel_type']})")
+        print(f"🎧 Channels: {file_info['channels']} ({file_info['channel_type']})")
         print(f"📈 Total Samples: {file_info['total_samples']:,}")
 
         print(f"\n📈 Sound Levels:")
         print(f"🔊 Average dB: {audio_levels['avg_db']:.2f}")
         print(f"📊 RMS dB: {audio_levels['rms_db']:.2f}")
-        print(
-            f"📏 Dynamic Range: {audio_levels['db_range']['dynamic_range']:.2f} dB")
+        print(f"📏 Dynamic Range: {audio_levels['db_range']['dynamic_range']:.2f} dB")
         print(f"📈 Max dB: {audio_levels['db_range']['max_db']:.2f}")
         print(f"📉 Min dB: {audio_levels['db_range']['min_db']:.2f}")
 
@@ -133,18 +131,20 @@ def perform_complete_analysis(file_path, show_plots=True, save_figures=False):
                 os.makedirs(figures_dir, exist_ok=True)
                 base_name = os.path.splitext(filename)[0]
 
-                waveform_path = os.path.join(
-                    figures_dir, f"{base_name}_waveform.png")
+                waveform_path = os.path.join(figures_dir, f"{base_name}_waveform.png")
                 spectrogram_path = os.path.join(
-                    figures_dir, f"{base_name}_spectrogram.png")
+                    figures_dir, f"{base_name}_spectrogram.png"
+                )
             else:
                 waveform_path = None
                 spectrogram_path = None
 
-            plot_waveform(waveform, sample_rate, duration,
-                          f"{filename} - Waveform", waveform_path)
-            plot_spectrogram(waveform, sample_rate,
-                             f"{filename} - Spectrogram", spectrogram_path)
+            plot_waveform(
+                waveform, sample_rate, duration, f"{filename} - Waveform", waveform_path
+            )
+            plot_spectrogram(
+                waveform, sample_rate, f"{filename} - Spectrogram", spectrogram_path
+            )
 
             # Optional: Combined analysis plot
             # plot_combined_analysis(waveform, sample_rate, duration, filename)
@@ -152,9 +152,9 @@ def perform_complete_analysis(file_path, show_plots=True, save_figures=False):
         print("\n✅ Analysis completed!")
 
         return {
-            'file_info': file_info,
-            'wave_data': wave_data,
-            'audio_levels': audio_levels
+            "file_info": file_info,
+            "wave_data": wave_data,
+            "audio_levels": audio_levels,
         }
 
     except Exception as e:
