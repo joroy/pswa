@@ -7,7 +7,7 @@ import numpy as np
 import pytest
 from scipy.io import wavfile
 
-from sound_analysis.analyzer import (
+from pswa.sound_analysis.analyzer import (
     get_wave_info,
     load_wave_data,
     analyze_audio_levels,

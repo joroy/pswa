@@ -14,12 +14,12 @@ import os
 from datetime import datetime
 
 # Import analysis modules
-from sound_analysis.analyzer import get_wave_info, load_wave_data, analyze_audio_levels
-from sound_analysis.plotly_viz import (
+from pswa.sound_analysis.analyzer import get_wave_info, load_wave_data, analyze_audio_levels
+from pswa.sound_analysis.plotly_viz import (
     create_all_visualizations,
     create_frequency_spectrum_plot,
 )
-from sound_analysis.audio_processing import (
+from pswa.sound_analysis.audio_processing import (
     convert_audio_to_wav,
     detect_harmonics,
     calculate_speed_of_sound,
@@ -126,11 +126,7 @@ def render_sidebar():
 
         medium = st.selectbox("Medium", ["air", "water", "steel", "aluminum", "glass"])
 
-        temp = (
-            st.slider("Temperature (°C)", -20, 50, 20)
-            if medium in ["air", "water"]
-            else 20
-        )
+        temp = st.slider("Temperature (°C)", -20, 50, 20) if medium in ["air", "water"] else 20
 
         speed = calculate_speed_of_sound(temp, medium)
         st.metric("Speed of Sound", f"{speed:.1f} m/s")
@@ -147,9 +143,7 @@ def render_sidebar():
         """)
 
         if not PYDUB_AVAILABLE:
-            st.warning(
-                "⚠️ MP3/FLAC support requires pydub. Install with: `pip install pydub`"
-            )
+            st.warning("⚠️ MP3/FLAC support requires pydub. Install with: `pip install pydub`")
 
         st.markdown(
             """
@@ -164,9 +158,7 @@ def render_sidebar():
 
 def render_header():
     """Render the main header."""
-    st.markdown(
-        '<h1 class="main-header">🌊 Sound Wave Analysis</h1>', unsafe_allow_html=True
-    )
+    st.markdown('<h1 class="main-header">🌊 Sound Wave Analysis</h1>', unsafe_allow_html=True)
     st.markdown(
         '<p class="sub-header">Professional audio analysis and visualization tool</p>',
         unsafe_allow_html=True,
@@ -215,9 +207,7 @@ def render_metrics(file_info, audio_levels):
     with col5:
         st.metric("RMS dB", f"{audio_levels['rms_db']:.1f}")
     with col6:
-        st.metric(
-            "Dynamic Range", f"{audio_levels['db_range']['dynamic_range']:.1f} dB"
-        )
+        st.metric("Dynamic Range", f"{audio_levels['db_range']['dynamic_range']:.1f} dB")
 
 
 def render_harmonics(harmonics):
@@ -244,9 +234,7 @@ def render_harmonics(harmonics):
 def render_visualizations(figures):
     """Render all visualizations in a grid."""
     st.markdown("### 📈 Visualizations")
-    st.markdown(
-        "*Hover for values • Click camera icon to download • Zoom/pan with mouse*"
-    )
+    st.markdown("*Hover for values • Click camera icon to download • Zoom/pan with mouse*")
 
     # Row 1: Waveform and Spectrum
     col1, col2 = st.columns(2)
@@ -258,9 +246,7 @@ def render_visualizations(figures):
     # Row 2: Spectrogram and PSD
     col3, col4 = st.columns(2)
     with col3:
-        st.plotly_chart(
-            figures["spectrogram"], use_container_width=True, key="spectrogram"
-        )
+        st.plotly_chart(figures["spectrogram"], use_container_width=True, key="spectrogram")
     with col4:
         st.plotly_chart(figures["psd"], use_container_width=True, key="psd")
 
@@ -297,9 +283,7 @@ def analyze_audio(uploaded_file):
         harmonics = detect_harmonics(waveform, sample_rate)
 
         # Generate visualizations
-        figures = create_all_visualizations(
-            waveform, sample_rate, duration, uploaded_file.name
-        )
+        figures = create_all_visualizations(waveform, sample_rate, duration, uploaded_file.name)
 
         return {
             "file_info": file_info,
@@ -340,9 +324,7 @@ def main():
 
         # Analyze button
         if st.button("🔬 Analyze Audio", type="primary", use_container_width=True):
-            with st.spinner(
-                "Analyzing audio... This may take a moment for large files."
-            ):
+            with st.spinner("Analyzing audio... This may take a moment for large files."):
                 try:
                     results = analyze_audio(uploaded_file)
 

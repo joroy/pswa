@@ -8,9 +8,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 
-def plot_waveform(
-    waveform, sample_rate, duration, title="Audio Waveform", save_path=None
-):
+def plot_waveform(waveform, sample_rate, duration, title="Audio Waveform", save_path=None):
     """Plot the audio waveform."""
     time = np.linspace(0, duration, num=len(waveform))
 
@@ -29,9 +27,7 @@ def plot_waveform(
     plt.show()
 
 
-def plot_spectrogram(
-    waveform, sample_rate, title="Frequency Spectrogram", save_path=None
-):
+def plot_spectrogram(waveform, sample_rate, title="Frequency Spectrogram", save_path=None):
     """Plot the frequency spectrogram."""
     plt.figure(figsize=(12, 6))
     plt.specgram(waveform, Fs=sample_rate, vmin=-20, vmax=50, cmap="viridis")

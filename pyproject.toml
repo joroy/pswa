@@ -1,5 +1,5 @@
 [project]
-name = "pwsa"
+name = "pswa"
 version = "0.1.0"
 description = "Python Sound Wave Analysis"
 readme = "README.md"
@@ -27,5 +27,8 @@ select = [
     "I",  # import sorting
 ]
 
+[tool.setuptools]
+packages = ["pswa"]
+
 [tool.pytest.ini_options]
-testpaths = ["."]
+testpaths = ["tests"]

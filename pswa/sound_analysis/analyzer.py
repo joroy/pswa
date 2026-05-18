@@ -132,19 +132,13 @@ def perform_complete_analysis(file_path, show_plots=True, save_figures=False):
                 base_name = os.path.splitext(filename)[0]
 
                 waveform_path = os.path.join(figures_dir, f"{base_name}_waveform.png")
-                spectrogram_path = os.path.join(
-                    figures_dir, f"{base_name}_spectrogram.png"
-                )
+                spectrogram_path = os.path.join(figures_dir, f"{base_name}_spectrogram.png")
             else:
                 waveform_path = None
                 spectrogram_path = None
 
-            plot_waveform(
-                waveform, sample_rate, duration, f"{filename} - Waveform", waveform_path
-            )
-            plot_spectrogram(
-                waveform, sample_rate, f"{filename} - Spectrogram", spectrogram_path
-            )
+            plot_waveform(waveform, sample_rate, duration, f"{filename} - Waveform", waveform_path)
+            plot_spectrogram(waveform, sample_rate, f"{filename} - Spectrogram", spectrogram_path)
 
             # Optional: Combined analysis plot
             # plot_combined_analysis(waveform, sample_rate, duration, filename)
