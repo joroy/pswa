@@ -13,19 +13,24 @@ help:
 	@echo "  clean    Remove generated files"
 
 install:
-	pip install -r requirements.txt
-
-install-dev: install
-	pip install -r requirements-dev.txt
+	uv sync
 
 lint:
-	ruff check .
+	uv run ruff check .
 
-format:
-	ruff format .
+lint-fix:
+	uv run ruff check --fix .
+
+lint-format:
+	uv run ruff format .
+
+lint-all: lint-fix lint-format
 
 test:
-	pytest
+	uv run pytest
+
+start:
+	uv run streamlit run streamlit_app.py
 
 build:
 	uv build

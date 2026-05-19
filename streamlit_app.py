@@ -8,26 +8,22 @@ Author: TorresjDev
 License: CC BY-NC 4.0
 """
 
-import streamlit as st
-import numpy as np
 import os
 from datetime import datetime
 
+import streamlit as st
+
 # Import analysis modules
-from pswa.sound_analysis.analyzer import get_wave_info, load_wave_data, analyze_audio_levels
-from pswa.sound_analysis.plotly_viz import (
-    create_all_visualizations,
-    create_frequency_spectrum_plot,
-)
+from pswa.sound_analysis.analyzer import analyze_audio_levels, get_wave_info, load_wave_data
 from pswa.sound_analysis.audio_processing import (
+    PYDUB_AVAILABLE,
+    calculate_speed_of_sound,
     convert_audio_to_wav,
     detect_harmonics,
-    calculate_speed_of_sound,
     export_analysis_to_csv,
-    apply_lowpass_filter,
-    apply_highpass_filter,
-    apply_bandpass_filter,
-    PYDUB_AVAILABLE,
+)
+from pswa.sound_analysis.plotly_viz import (
+    create_all_visualizations,
 )
 
 # Page configuration

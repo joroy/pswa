@@ -4,8 +4,8 @@ Sound Analysis Visualization
 Plotting and visualization functions for audio analysis.
 """
 
-import numpy as np
 import matplotlib.pyplot as plt
+import numpy as np
 
 
 def plot_waveform(waveform, sample_rate, duration, title="Audio Waveform", save_path=None):

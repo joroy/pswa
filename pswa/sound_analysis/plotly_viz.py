@@ -6,9 +6,7 @@ Publication-quality interactive graphs for physics professionals.
 
 import numpy as np
 import plotly.graph_objects as go
-from plotly.subplots import make_subplots
 from scipy import signal
-
 
 # Professional color scheme
 COLORS = {

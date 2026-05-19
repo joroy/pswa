@@ -8,11 +8,10 @@ import pytest
 from scipy.io import wavfile
 
 from pswa.sound_analysis.analyzer import (
+    analyze_audio_levels,
     get_wave_info,
     load_wave_data,
-    analyze_audio_levels,
 )
-
 
 TEST_FILES = [
     "data/space_odyssey_radar.wav",

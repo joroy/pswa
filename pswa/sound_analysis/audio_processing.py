@@ -6,8 +6,9 @@ Supports WAV, MP3, and FLAC formats.
 """
 
 import io
-import tempfile
 import os
+import tempfile
+
 import numpy as np
 from scipy import signal
 from scipy.io import wavfile
