@@ -6,6 +6,7 @@ File management and user interface utilities.
 """
 
 import os
+
 import numpy as np
 
 
@@ -85,9 +86,7 @@ def select_wav_file():
 
         while True:
             try:
-                choice = input(
-                    f"\n📂 Select a file (1-{len(wav_files)}) or 'q' to quit: "
-                ).strip()
+                choice = input(f"\n📂 Select a file (1-{len(wav_files)}) or 'q' to quit: ").strip()
 
                 if choice.lower() == "q":
                     return None
@@ -178,9 +177,7 @@ def get_analysis_options():
 
         while True:
             try:
-                choice = input(
-                    "\n📊 Select option (1-3) or press Enter for default: "
-                ).strip()
+                choice = input("\n📊 Select option (1-3) or press Enter for default: ").strip()
 
                 if choice == "" or choice == "1":
                     return options_list[0]

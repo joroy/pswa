@@ -9,8 +9,9 @@ License: MIT
 """
 
 import os
+
 from sound_analysis.analyzer import perform_complete_analysis
-from sound_analysis.tools import select_wav_file, get_analysis_options
+from sound_analysis.tools import get_analysis_options, select_wav_file
 
 
 def main():

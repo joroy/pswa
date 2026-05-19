@@ -6,8 +6,9 @@ Supports WAV, MP3, and FLAC formats.
 """
 
 import io
-import tempfile
 import os
+import tempfile
+
 import numpy as np
 from scipy import signal
 from scipy.io import wavfile
@@ -29,9 +30,7 @@ def convert_audio_to_wav(uploaded_file, file_extension):
     Returns: Path to temporary WAV file
     """
     if not PYDUB_AVAILABLE and file_extension != ".wav":
-        raise ImportError(
-            "pydub is required for MP3/FLAC support. Install with: pip install pydub"
-        )
+        raise ImportError("pydub is required for MP3/FLAC support. Install with: pip install pydub")
 
     # Create temp file for the uploaded content
     with tempfile.NamedTemporaryFile(delete=False, suffix=file_extension) as tmp_input:
@@ -176,9 +175,7 @@ def calculate_speed_of_sound(temperature_celsius=20, medium="air"):
         return 343  # Default to air at 20°C
 
 
-def generate_synthetic_wave(
-    wave_type, frequency, duration, sample_rate=44100, amplitude=0.8
-):
+def generate_synthetic_wave(wave_type, frequency, duration, sample_rate=44100, amplitude=0.8):
     """
     Generate synthetic sound waves for educational purposes.
 
@@ -255,9 +252,7 @@ def export_analysis_to_csv(file_info, audio_levels, waveform, sample_rate):
     writer.writerow(["RMS dB", f"{audio_levels['rms_db']:.2f}"])
     writer.writerow(["Max dB", f"{audio_levels['db_range']['max_db']:.2f}"])
     writer.writerow(["Min dB", f"{audio_levels['db_range']['min_db']:.2f}"])
-    writer.writerow(
-        ["Dynamic Range (dB)", f"{audio_levels['db_range']['dynamic_range']:.2f}"]
-    )
+    writer.writerow(["Dynamic Range (dB)", f"{audio_levels['db_range']['dynamic_range']:.2f}"])
     writer.writerow([])
 
     # Amplitude statistics

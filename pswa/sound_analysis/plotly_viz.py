@@ -6,9 +6,7 @@ Publication-quality interactive graphs for physics professionals.
 
 import numpy as np
 import plotly.graph_objects as go
-from plotly.subplots import make_subplots
 from scipy import signal
-
 
 # Professional color scheme
 COLORS = {
@@ -109,9 +107,7 @@ def create_frequency_spectrum_plot(waveform, sample_rate, title="Frequency Spect
     # Smooth for cleaner display (like Audacity's smoothing)
     if len(magnitude_db) > 2000:
         window_size = len(magnitude_db) // 1000
-        magnitude_db = np.convolve(
-            magnitude_db, np.ones(window_size) / window_size, mode="same"
-        )
+        magnitude_db = np.convolve(magnitude_db, np.ones(window_size) / window_size, mode="same")
 
     fig = go.Figure()
 
@@ -149,9 +145,7 @@ def create_frequency_spectrum_plot(waveform, sample_rate, title="Frequency Spect
             showgrid=True,
             gridwidth=1,
             tickvals=freq_ticks,
-            ticktext=[
-                f"{f} Hz" if f < 1000 else f"{f // 1000}k Hz" for f in freq_ticks
-            ],
+            ticktext=[f"{f} Hz" if f < 1000 else f"{f // 1000}k Hz" for f in freq_ticks],
             tickfont=dict(size=11),
             range=[np.log10(20), np.log10(max_freq)],
             dtick=None,
@@ -237,9 +231,7 @@ def create_psd_plot(waveform, sample_rate, title="Power Spectral Density"):
     - Noise characterization
     - Comparing signal strengths
     """
-    frequencies, psd = signal.welch(
-        waveform, fs=sample_rate, nperseg=min(1024, len(waveform) // 4)
-    )
+    frequencies, psd = signal.welch(waveform, fs=sample_rate, nperseg=min(1024, len(waveform) // 4))
 
     # Convert to dB
     psd_db = 10 * np.log10(psd + 1e-10)
@@ -261,12 +253,8 @@ def create_psd_plot(waveform, sample_rate, title="Power Spectral Density"):
 
     fig.update_layout(
         title=dict(text=f"<b>{title}</b>", font=dict(size=16)),
-        xaxis=dict(
-            title="Frequency (Hz)", type="log", gridcolor=COLORS["grid"], showgrid=True
-        ),
-        yaxis=dict(
-            title="Power/Frequency (dB/Hz)", gridcolor=COLORS["grid"], showgrid=True
-        ),
+        xaxis=dict(title="Frequency (Hz)", type="log", gridcolor=COLORS["grid"], showgrid=True),
+        yaxis=dict(title="Power/Frequency (dB/Hz)", gridcolor=COLORS["grid"], showgrid=True),
         **LAYOUT_DEFAULTS,
     )
 
@@ -313,9 +301,7 @@ def create_phase_plot(waveform, sample_rate, title="Phase Response"):
 
     fig.update_layout(
         title=dict(text=f"<b>{title}</b>", font=dict(size=16)),
-        xaxis=dict(
-            title="Frequency (Hz)", type="log", gridcolor=COLORS["grid"], showgrid=True
-        ),
+        xaxis=dict(title="Frequency (Hz)", type="log", gridcolor=COLORS["grid"], showgrid=True),
         yaxis=dict(
             title="Phase (degrees)",
             gridcolor=COLORS["grid"],
@@ -344,9 +330,7 @@ def create_histogram_plot(waveform, title="Amplitude Distribution"):
         go.Histogram(
             x=waveform,
             nbinsx=100,
-            marker=dict(
-                color=COLORS["success"], line=dict(color=COLORS["text"], width=0.5)
-            ),
+            marker=dict(color=COLORS["success"], line=dict(color=COLORS["text"], width=0.5)),
             opacity=0.8,
             name="Distribution",
             hovertemplate="Amplitude: %{x:,.0f}<br>Count: %{y:,}<extra></extra>",
@@ -370,22 +354,12 @@ def create_all_visualizations(waveform, sample_rate, duration, filename="Audio")
     Returns a dictionary of Plotly figures.
     """
     return {
-        "waveform": create_waveform_plot(
-            waveform, sample_rate, duration, f"Waveform - {filename}"
-        ),
+        "waveform": create_waveform_plot(waveform, sample_rate, duration, f"Waveform - {filename}"),
         "spectrum": create_frequency_spectrum_plot(
             waveform, sample_rate, f"Frequency Spectrum - {filename}"
         ),
-        "spectrogram": create_spectrogram_plot(
-            waveform, sample_rate, f"Spectrogram - {filename}"
-        ),
-        "psd": create_psd_plot(
-            waveform, sample_rate, f"Power Spectral Density - {filename}"
-        ),
-        "phase": create_phase_plot(
-            waveform, sample_rate, f"Phase Response - {filename}"
-        ),
-        "histogram": create_histogram_plot(
-            waveform, f"Amplitude Distribution - {filename}"
-        ),
+        "spectrogram": create_spectrogram_plot(waveform, sample_rate, f"Spectrogram - {filename}"),
+        "psd": create_psd_plot(waveform, sample_rate, f"Power Spectral Density - {filename}"),
+        "phase": create_phase_plot(waveform, sample_rate, f"Phase Response - {filename}"),
+        "histogram": create_histogram_plot(waveform, f"Amplitude Distribution - {filename}"),
     }
